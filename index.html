@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Victoria Mamaia — Plaja, Soare, Marea Neagră</title>
+<meta name="description" content="Hotel Victoria Mamaia 3★ — pe plaja Mării Negre, camere cu vedere la mare, plajă privată, restaurante și club pentru copii. Rezervă acum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#071a33;
+    --navy:#0c2b52;
+    --navy-2:#103569;
+    --royal:#1c5293;
+    --azure:#3a86c8;
+    --azure-bright:#2f7fc7;
+    --azure-soft:#86b9e6;
+    --sky:#dcebf8;
+    --mist:#eef3fa;
+    --paper:#f8fbfe;
+    --line:#d9e5f2;
+    --muted:#586a80;
+    --maxw:1240px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;overflow-x:hidden;font-weight:400;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:'Playfair Display',Georgia,serif;line-height:1.08;letter-spacing:-.01em;font-weight:600}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--azure-bright);color:#fff}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* BUTTONS — sweep-fill animation */
+  .btn{position:relative;overflow:hidden;z-index:0;display:inline-flex;align-items:center;gap:.6em;
+    font-family:'Inter',sans-serif;font-weight:600;padding:16px 36px;border-radius:2px;border:none;cursor:pointer;
+    font-size:.74rem;text-transform:uppercase;letter-spacing:.2em;
+    transition:color .45s var(--ease),box-shadow .45s var(--ease)}
+  .btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left center;
+    transition:transform .5s var(--ease)}
+  .btn:hover::before{transform:scaleX(1)}
+  .btn .ar{transition:transform .45s var(--ease)}
+  .btn:hover .ar{transform:translateX(5px)}
+  .btn-azure{background:var(--azure-bright);color:#fff;box-shadow:0 12px 30px rgba(47,127,199,.32)}
+  .btn-azure::before{background:var(--ink)}
+  .btn-azure:hover{color:#fff;box-shadow:0 16px 40px rgba(7,26,51,.4)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark::before{background:var(--azure-bright)}
+  .btn-dark:hover{color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+  .btn-ghost::before{background:#fff}
+  .btn-ghost:hover{color:var(--navy);border-color:#fff}
+
+  /* NAV */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .45s var(--ease),box-shadow .45s var(--ease),backdrop-filter .45s var(--ease)}
+  header.nav.scrolled{background:rgba(7,26,51,.86);box-shadow:0 1px 0 rgba(134,185,230,.22);backdrop-filter:blur(14px) saturate(140%)}
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;max-width:var(--maxw);margin:0 auto}
+  .brand{display:flex;align-items:center;gap:14px;color:#fff}
+  .brand .mark{width:46px;height:46px;border-radius:50%;border:1px solid rgba(134,185,230,.6);display:grid;place-items:center;
+    font-family:'Playfair Display';font-weight:700;font-size:1.5rem;color:var(--azure-soft);background:rgba(134,185,230,.08)}
+  .brand b{font-family:'Playfair Display';font-weight:700;font-size:1.45rem;letter-spacing:.1em;line-height:1;text-transform:uppercase}
+  .brand .sub{display:block;font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;opacity:.7;font-family:'Inter';font-weight:500;margin-top:5px}
+  .navlinks{display:flex;align-items:center;gap:34px}
+  .navlinks-inner{display:flex;gap:34px}
+  .navlinks a{color:rgba(255,255,255,.82);font-weight:500;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:4px 0;transition:color .3s var(--ease)}
+  .navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--azure-soft);transition:right .35s var(--ease)}
+  .navlinks a:hover{color:#fff}
+  .navlinks a:hover::after{right:0}
+  .langs{display:flex;gap:2px;border:1px solid rgba(255,255,255,.22);border-radius:2px;padding:3px}
+  .langs button{background:none;border:none;color:rgba(255,255,255,.6);font-weight:600;font-family:'Inter';font-size:.66rem;padding:6px 10px;border-radius:1px;cursor:pointer;letter-spacing:.12em;transition:background .3s var(--ease),color .3s var(--ease)}
+  .langs button.active{background:var(--azure-bright);color:#fff}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;
+    background:linear-gradient(180deg,rgba(7,26,51,.6),rgba(7,26,51,.3) 38%,rgba(7,26,51,.92)),
+    url('https://victoria.mamaiahotel.com/data/Photos/1080x700w/11151/1115145/1115145405.JPEG') center/cover no-repeat,
+    linear-gradient(135deg,var(--ink),var(--azure))}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:140px 28px 80px;width:100%}
+  .hero-inner>*{animation:rise .9s var(--ease) both}
+  .hero-inner>*:nth-child(2){animation-delay:.1s}
+  .hero-inner>*:nth-child(3){animation-delay:.2s}
+  .hero-inner>*:nth-child(4){animation-delay:.32s}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  .badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(134,185,230,.5);
+    padding:9px 20px;border-radius:100px;font-size:.66rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-bottom:30px;color:var(--azure-soft);background:rgba(7,26,51,.25);backdrop-filter:blur(6px)}
+  .badge .stars{color:var(--azure-soft);letter-spacing:.1em}
+  .hero h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:600;max-width:15ch;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+  .hero h1 em{font-style:italic;color:var(--azure-soft);font-weight:500}
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.18rem);max-width:48ch;margin:26px 0 40px;color:rgba(255,255,255,.86);font-weight:300;letter-spacing:.01em}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+  .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.65);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .scroll-hint::after{content:"";width:1px;height:42px;background:linear-gradient(var(--azure-soft),transparent);animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{opacity:.4;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* BOOKING BAR */
+  .bookbar{position:relative;z-index:20;margin-top:-58px}
+  .bookbar .card{background:rgba(248,251,254,.88);border:1px solid var(--line);border-radius:4px;
+    box-shadow:0 30px 70px rgba(7,26,51,.2);padding:30px;display:grid;
+    grid-template-columns:repeat(4,1fr) auto;gap:24px;align-items:end;backdrop-filter:blur(18px)}
+  .field label{display:block;font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--royal);margin-bottom:9px}
+  .field input,.field select{width:100%;padding:13px 4px;border:none;border-bottom:1.5px solid var(--line);border-radius:0;font-size:.95rem;font-family:inherit;color:var(--ink);background:transparent;transition:border-color .3s var(--ease)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--azure-bright)}
+  .bookbar .btn{height:fit-content;white-space:nowrap}
+
+  /* SECTIONS */
+  section{padding:120px 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--royal);font-weight:600;font-family:'Inter';text-transform:uppercase;letter-spacing:.32em;font-size:.66rem;margin-bottom:22px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--azure)}
+  .sec-title{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:600;margin-bottom:22px;letter-spacing:-.015em}
+  .sec-intro{font-size:1.08rem;color:var(--muted);max-width:62ch;font-weight:300}
+
+  /* STATS */
+  .stats{background:var(--ink);color:#fff;padding:80px 0;position:relative}
+  .stats::before,.stats::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(134,185,230,.4),transparent)}
+  .stats::before{top:0}.stats::after{bottom:0}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+  .stat{position:relative}
+  .stat:not(:last-child)::after{content:"";position:absolute;right:0;top:14%;height:72%;width:1px;background:rgba(255,255,255,.1)}
+  .stat .num{font-family:'Playfair Display';font-weight:600;font-size:clamp(2.8rem,5vw,4.2rem);color:var(--azure-soft);line-height:1}
+  .stat .lbl{text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;color:rgba(255,255,255,.7);margin-top:12px;font-weight:500}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}
+  .about .imgwrap{position:relative}
+  .about .imgwrap::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--azure);border-radius:4px;z-index:0}
+  .about img{position:relative;z-index:1;border-radius:4px;box-shadow:0 30px 70px rgba(7,26,51,.24);width:100%;aspect-ratio:4/5;object-fit:cover}
+  .about .float{position:absolute;z-index:2;bottom:-24px;right:-24px;background:var(--navy);color:#fff;padding:26px 30px;border-radius:4px;box-shadow:0 20px 50px rgba(7,26,51,.4);text-align:center}
+  .about .float b{font-family:'Playfair Display';font-size:2.8rem;font-weight:600;display:block;line-height:1;color:var(--azure-soft)}
+  .about .float span{font-size:.62rem;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.8)}
+  .about p+p{margin-top:18px}
+  .about .rule{width:60px;height:1px;background:var(--azure);margin:28px 0}
+
+  /* FEATURES */
+  .features{background:var(--mist)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .feat{background:transparent;padding:42px 36px;transition:background .4s var(--ease);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feat:hover{background:rgba(255,255,255,.7)}
+  .feat .ico{width:52px;height:52px;display:grid;place-items:center;color:var(--royal);margin-bottom:22px;border:1px solid var(--line);border-radius:50%;transition:border-color .4s var(--ease),color .4s var(--ease),background .4s var(--ease)}
+  .feat:hover .ico{border-color:var(--azure);color:#fff;background:var(--azure)}
+  .feat .ico svg{width:24px;height:24px}
+  .feat h3{font-size:1.5rem;font-weight:600;margin-bottom:8px}
+  .feat p{color:var(--muted);font-size:.94rem;font-weight:300}
+
+  /* ROOMS */
+  .rooms-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:60px}
+  .room{border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 18px 48px rgba(7,26,51,.08);display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+  .room:hover{transform:translateY(-6px);box-shadow:0 32px 70px rgba(7,26,51,.16)}
+  .room .ph{aspect-ratio:4/3;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .room .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,26,51,.35));opacity:0;transition:opacity .45s var(--ease)}
+  .room:hover .ph::after{opacity:1}
+  .room .tag{position:absolute;top:16px;left:16px;background:rgba(7,26,51,.78);color:var(--azure-soft);font-family:'Inter';font-weight:600;font-size:.6rem;text-transform:uppercase;letter-spacing:.16em;padding:7px 14px;border-radius:100px;backdrop-filter:blur(4px)}
+  .room .body{padding:30px;flex:1;display:flex;flex-direction:column}
+  .room h3{font-size:1.65rem;font-weight:600;margin-bottom:10px}
+  .room p{color:var(--muted);font-size:.92rem;flex:1;font-weight:300}
+  .room .meta{display:flex;align-items:center;justify-content:space-between;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+  .room .meta small{color:var(--royal);text-transform:uppercase;letter-spacing:.18em;font-size:.58rem;font-weight:600;display:block;margin-bottom:2px}
+  .room .meta b{font-family:'Playfair Display';font-size:1.85rem;color:var(--navy);font-weight:600}
+  .room .meta .cta{color:var(--navy);font-weight:600;font-family:'Inter';font-size:.66rem;text-transform:uppercase;letter-spacing:.16em;display:inline-flex;align-items:center;gap:7px;transition:gap .3s var(--ease),color .3s var(--ease)}
+  .room .meta .cta:hover{gap:12px;color:var(--azure-bright)}
+  .room.help{background:linear-gradient(150deg,var(--navy),var(--ink));color:#fff;justify-content:center;align-items:center;text-align:center;padding:44px 34px}
+  .room.help h3{color:#fff}
+  .room.help p{color:rgba(255,255,255,.75);margin:14px 0 26px;flex:none}
+
+  /* GALLERY */
+  .gallery{background:var(--ink);color:#fff}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px;margin-top:60px}
+  .gal-grid a{border-radius:4px;overflow:hidden;background-size:cover;background-position:center;position:relative;transition:transform .6s var(--ease)}
+  .gal-grid a::after{content:"";position:absolute;inset:0;background:rgba(7,26,51,.2);transition:background .45s var(--ease)}
+  .gal-grid a:hover{transform:scale(1.015)}
+  .gal-grid a:hover::after{background:rgba(7,26,51,0)}
+  .gal-grid a.big{grid-column:span 2;grid-row:span 2}
+  .gal-grid a.tall{grid-row:span 2}
+
+  /* LOCATION */
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .loc .mapcard{border-radius:4px;overflow:hidden;box-shadow:0 26px 60px rgba(7,26,51,.2);aspect-ratio:4/3;border:1px solid var(--line)}
+  .loc ul{list-style:none;margin-top:30px;display:grid;gap:4px}
+  .loc li{display:flex;gap:18px;align-items:center;font-size:.98rem;font-weight:300;color:var(--muted);padding:16px 0;border-bottom:1px solid var(--line)}
+  .loc li:first-child{border-top:1px solid var(--line)}
+  .loc li .pin{flex-shrink:0;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);color:var(--royal);display:grid;place-items:center}
+  .loc li .pin svg{width:19px;height:19px}
+  .loc li b{font-family:'Inter';font-weight:600;color:var(--ink)}
+
+  /* REVIEW */
+  .review{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .review::before{content:"\201C";position:absolute;top:30px;left:50%;transform:translateX(-50%);font-family:'Playfair Display';font-size:16rem;color:rgba(134,185,230,.14);line-height:1;pointer-events:none}
+  .review .inner{position:relative;z-index:1}
+  .review .stars{font-size:1.4rem;color:var(--azure-soft);letter-spacing:.3em;margin-bottom:18px}
+  .review .score{font-family:'Playfair Display';font-weight:600;font-size:clamp(3.4rem,9vw,6rem);line-height:1;color:var(--azure-soft)}
+  .review blockquote{font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:400;max-width:24ch;margin:24px auto 0;font-family:'Playfair Display';font-style:italic;line-height:1.28}
+  .review .src{color:rgba(255,255,255,.6);margin-top:22px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
+
+  /* CTA */
+  .finalcta{text-align:center;background:var(--mist);position:relative}
+  .finalcta .eyebrow{justify-content:center}
+  .finalcta h2{font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:600;margin-bottom:20px;letter-spacing:-.015em}
+  .finalcta p{font-size:1.1rem;color:var(--muted);max-width:50ch;margin:0 auto 38px;font-weight:300}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#fff;padding:90px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:56px;margin-bottom:56px}
+  .foot-grid .brand{margin-bottom:22px}
+  footer h4{font-family:'Inter';font-weight:600;text-transform:uppercase;letter-spacing:.22em;font-size:.68rem;margin-bottom:22px;color:var(--azure-soft)}
+  footer p,footer a,footer li{color:rgba(255,255,255,.6);font-size:.92rem;font-weight:300}
+  footer ul{list-style:none;display:grid;gap:14px}
+  footer li{display:flex;align-items:center;gap:11px}
+  footer li svg{width:16px;height:16px;color:var(--azure-soft);flex-shrink:0}
+  footer a{transition:color .3s var(--ease)}
+  footer a:hover{color:var(--azure-soft)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.72rem;color:rgba(255,255,255,.4);letter-spacing:.06em}
+
+  [hidden]{display:none!important}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+  @media(max-width:980px){
+    section{padding:84px 0}
+    .navlinks-inner{display:none}
+    .about,.loc{grid-template-columns:1fr;gap:48px}
+    .about .imgwrap::before{inset:12px -12px -12px 12px}
+    .feat-grid,.room-grid{grid-template-columns:repeat(2,1fr)}
+    .stats .grid{grid-template-columns:repeat(2,1fr);gap:46px}
+    .stat:nth-child(2)::after{display:none}
+    .bookbar .card{grid-template-columns:1fr 1fr}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 22px}
+    .brand .sub{letter-spacing:.26em;font-size:.56rem}
+    .navbar{padding:18px 22px}
+    .feat-grid,.room-grid{grid-template-columns:1fr}
+    .bookbar .card{grid-template-columns:1fr}
+    .stats .grid{grid-template-columns:1fr 1fr;gap:36px}
+    .stat::after{display:none}
+    .about .float{right:50%;transform:translateX(50%);bottom:-20px}
+    .gal-grid{grid-template-columns:1fr}
+    .gal-grid a.big,.gal-grid a.tall{grid-column:span 1;grid-row:span 1}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="navbar">
+    <a href="#top" class="brand">
+      <span class="mark">V</span>
+      <span><b>Victoria</b><span class="sub" data-i="brand_sub">Mamaia · Marea Neagră</span></span>
+    </a>
+    <nav class="navlinks">
+      <span class="navlinks-inner">
+        <a href="#about" data-i="nav_about">Hotel</a>
+        <a href="#features" data-i="nav_features">Facilități</a>
+        <a href="#rooms" data-i="nav_rooms">Camere</a>
+        <a href="#gallery" data-i="nav_gallery">Galerie</a>
+        <a href="#location" data-i="nav_location">Locație</a>
+      </span>
+      <div class="langs" id="langs">
+        <button data-lang="ro" class="active">RO</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="de">DE</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge"><span class="stars">★★★</span> · <span data-i="hero_badge">Pe plaja din Mamaia</span></span>
+    <h1><span data-i="hero_h1a">Vacanța ta</span> <em data-i="hero_h1b">la malul mării</em></h1>
+    <p class="lead" data-i="hero_lead">Hotel Victoria Mamaia — camere cu vedere la mare, plajă privată și soare nesfârșit pe litoralul Mării Negre.</p>
+    <div class="hero-cta">
+      <a class="btn btn-azure" href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener"><span data-i="hero_btn1">Rezervă acum</span></a>
+      <a class="btn btn-ghost" href="#rooms"><span data-i="hero_btn2">Vezi camerele</span></a>
+    </div>
+  </div>
+  <div class="scroll-hint" data-i="scroll">Derulează</div>
+</section>
+
+<!-- BOOKING BAR -->
+<div class="bookbar">
+  <div class="wrap">
+    <form class="card" id="bookform">
+      <div class="field">
+        <label data-i="bk_in" for="bk_arrival">Check-in</label>
+        <input type="date" id="bk_arrival">
+      </div>
+      <div class="field">
+        <label data-i="bk_out" for="bk_departure">Check-out</label>
+        <input type="date" id="bk_departure">
+      </div>
+      <div class="field">
+        <label data-i="bk_adults" for="bk_adults">Adulți</label>
+        <select id="bk_adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div class="field">
+        <label data-i="bk_child" for="bk_children">Copii</label>
+        <select id="bk_children"><option selected>0</option><option>1</option><option>2</option><option>3</option></select>
+      </div>
+      <button type="submit" class="btn btn-dark"><span data-i="bk_btn">Verifică disponibilitate</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat"><div class="num">310</div><div class="lbl" data-i="st_rooms">Camere climatizate</div></div>
+      <div class="stat"><div class="num">3★</div><div class="lbl" data-i="st_star">Confort pe litoral</div></div>
+      <div class="stat"><div class="num">5'</div><div class="lbl" data-i="st_beach">Până la plajă</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl" data-i="st_rest">Restaurante</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="imgwrap">
+      <img src="https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849751.JPEG" alt="Hotel Victoria Mamaia, vedere exterioară">
+      <div class="float"><b>9</b><span data-i="ab_float">etaje cu vedere la mare</span></div>
+    </div>
+    <div>
+      <div class="eyebrow" data-i="ab_eyebrow">Bun venit</div>
+      <h2 class="sec-title" data-i="ab_title">Inima stațiunii Mamaia</h2>
+      <div class="rule"></div>
+      <p class="sec-intro" data-i="ab_p1">Așezat perpendicular pe țărm, Hotel Victoria oferă tuturor camerelor o vedere laterală spre Marea Neagră. Cu 310 camere climatizate distribuite pe 9 etaje, hotelul îmbină accesul direct la plajă cu confortul modern și ospitalitatea litoralului românesc.</p>
+      <p class="sec-intro" data-i="ab_p2">De la balcoanele însorite la terasa panoramică și cele două restaurante, totul este gândit pentru o vacanță relaxată — fie că vii cu familia, cu prietenii sau în doi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+  <div class="wrap">
+    <div class="eyebrow" data-i="ft_eyebrow">Tot ce ai nevoie</div>
+    <h2 class="sec-title" data-i="ft_title">Facilități</h2>
+    <p class="sec-intro" data-i="ft_intro">Servicii complete pentru o ședere fără griji, la doar câțiva pași de mare.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M7 18c0-5 2-9 5-9s5 4 5 9"/><circle cx="17" cy="6" r="3"/></svg></div><h3 data-i="ft1_t">Plajă privată</h3><p data-i="ft1_p">Acces la plajă, șezlonguri și umbrele pentru o zi perfectă la soare.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v7a3 3 0 0 0 6 0V3"/><path d="M6 10v11"/><path d="M18 3c-1.7 0-3 2-3 5s1.3 4 3 4 3-.5 3-.5V21"/></svg></div><h3 data-i="ft2_t">Două restaurante</h3><p data-i="ft2_p">Bucătărie românească și internațională, plus specialități italiene la Locanda Azzurra.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1"/></svg></div><h3 data-i="ft3_t">Wi-Fi gratuit</h3><p data-i="ft3_p">Internet wireless în spațiile comune ale hotelului.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M9 21v-5l-2-1v-3a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3l-2 1v5"/></svg></div><h3 data-i="ft4_t">Pentru copii</h3><p data-i="ft4_p">Club pentru copii, loc de joacă și bufet dedicat celor mici.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7L5 12z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div><h3 data-i="ft5_t">Parcare & garaj</h3><p data-i="ft5_p">Locuri de parcare private și garaj pentru oaspeții hotelului.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></div><h3 data-i="ft6_t">Terasă panoramică</h3><p data-i="ft6_p">Terasă însorită cu priveliște panoramică spre Marea Neagră.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-i="ft7_t">Recepție 24h</h3><p data-i="ft7_p">Recepție non-stop, seif, depozitare bagaje și securitate 24/7.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="10" r="1.6"/><circle cx="10.5" cy="6.5" r="1.6"/><circle cx="15" cy="6.5" r="1.6"/><circle cx="18.5" cy="10.5" r="1.6"/><path d="M8 16c0-2 1.8-3.5 4-3.5S16 14 16 16c0 1.7-1.3 2.5-4 2.5S8 17.7 8 16z"/></svg></div><h3 data-i="ft8_t">Pet friendly</h3><p data-i="ft8_p">Animalele de companie sunt binevenite la Hotel Victoria.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.6"/><path d="M12 6v6m0 0 4 1m-4-1-4 1m4 5 2 4m-2-4-2 4"/></svg></div><h3 data-i="ft9_t">Acces facil</h3><p data-i="ft9_p">Lift și camere adaptate pentru persoane cu dizabilități.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="wrap">
+    <div class="rooms-head">
+      <div>
+        <div class="eyebrow" data-i="rm_eyebrow">Cazare</div>
+        <h2 class="sec-title" data-i="rm_title">Camere & Apartamente</h2>
+      </div>
+      <p class="sec-intro" data-i="rm_intro">337 spații de cazare, de la camere economice la apartamente spațioase — multe cu balcon și vedere laterală spre mare.</p>
+    </div>
+    <div class="room-grid">
+      <div class="room">
+        <div class="ph" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849879.JPEG')"><span class="tag" data-i="rm1_tag">203 camere</span></div>
+        <div class="body">
+          <h3 data-i="rm1_t">Cameră dublă standard</h3>
+          <p data-i="rm1_p">Cameră climatizată cu TV, mini-bar și baie cu duș. Confort și liniște la malul mării.</p>
+          <div class="meta"><div><small data-i="rm_from">de la</small><b>362 €</b></div><a class="cta" href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener" data-i="rm_book">Rezervă →</a></div>
+        </div>
+      </div>
+      <div class="room">
+        <div class="ph" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765850/1765850096.JPEG')"><span class="tag" data-i="rm2_tag">65 camere</span></div>
+        <div class="body">
+          <h3 data-i="rm2_t">Cameră dublă superioară</h3>
+          <p data-i="rm2_p">Spațiu generos cu zonă de relaxare și balcon — multe cu vedere laterală spre Marea Neagră.</p>
+          <div class="meta"><div><small data-i="rm_popular">Populară</small><b>★★★</b></div><a class="cta" href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener" data-i="rm_book2">Rezervă →</a></div>
+        </div>
+      </div>
+      <div class="room">
+        <div class="ph" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849931.JPEG')"><span class="tag" data-i="rm3_tag">45 camere</span></div>
+        <div class="body">
+          <h3 data-i="rm3_t">Cameră de familie</h3>
+          <p data-i="rm3_p">Ideală pentru familii, cu spațiu suplimentar și aproape de facilitățile pentru copii.</p>
+          <div class="meta"><div><small data-i="rm_family">Familie</small><b>♛</b></div><a class="cta" href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener" data-i="rm_book3">Rezervă →</a></div>
+        </div>
+      </div>
+      <div class="room">
+        <div class="ph" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/11151/1115145/1115145405.JPEG')"><span class="tag" data-i="rm4_tag">15 camere</span></div>
+        <div class="body">
+          <h3 data-i="rm4_t">Cameră economică</h3>
+          <p data-i="rm4_p">Opțiunea accesibilă pentru o vacanță la mare, cu toate dotările esențiale.</p>
+          <div class="meta"><div><small data-i="rm_value">Preț bun</small><b>€</b></div><a class="cta" href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener" data-i="rm_book4">Rezervă →</a></div>
+        </div>
+      </div>
+      <div class="room">
+        <div class="ph" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849751.JPEG')"><span class="tag" data-i="rm5_tag">9 unități</span></div>
+        <div class="body">
+          <h3 data-i="rm5_t">Apartament</h3>
+          <p data-i="rm5_p">Cel mai spațios tip de cazare — perfect pentru sejururi mai lungi și grupuri.</p>
+          <div class="meta"><div><small data-i="rm_premium">Premium</small><b>✦</b></div><a class="cta" href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener" data-i="rm_book5">Rezervă →</a></div>
+        </div>
+      </div>
+      <div class="room help">
+        <div>
+          <h3 data-i="rm_help_t">Nu te decizi?</h3>
+          <p data-i="rm_help_p">Echipa noastră te ajută să alegi camera potrivită.</p>
+          <a class="btn btn-azure" href="#contact"><span data-i="rm_help_btn">Contactează-ne</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery">
+  <div class="wrap">
+    <div class="eyebrow" data-i="gl_eyebrow">Galerie</div>
+    <h2 class="sec-title" data-i="gl_title">Descoperă hotelul</h2>
+    <div class="gal-grid">
+      <a class="big" target="_blank" rel="noopener" href="https://victoria.mamaiahotel.com/data/Photos/1080x700w/11151/1115145/1115145405.JPEG" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/1080x700w/11151/1115145/1115145405.JPEG')" aria-label="Fotografie hotel"></a>
+      <a class="tall" target="_blank" rel="noopener" href="https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849751.JPEG" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849751.JPEG')" aria-label="Fotografie hotel"></a>
+      <a target="_blank" rel="noopener" href="https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765850/1765850096.JPEG" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765850/1765850096.JPEG')" aria-label="Fotografie hotel"></a>
+      <a target="_blank" rel="noopener" href="https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849879.JPEG" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849879.JPEG')" aria-label="Fotografie hotel"></a>
+      <a class="tall" target="_blank" rel="noopener" href="https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849931.JPEG" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849931.JPEG')" aria-label="Fotografie hotel"></a>
+      <a target="_blank" rel="noopener" href="https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765850/1765850096.JPEG" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765850/1765850096.JPEG')" aria-label="Fotografie hotel"></a>
+      <a target="_blank" rel="noopener" href="https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849879.JPEG" style="background-image:url('https://victoria.mamaiahotel.com/data/Photos/450x450w/17658/1765849/1765849879.JPEG')" aria-label="Fotografie hotel"></a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="wrap loc">
+    <div>
+      <div class="eyebrow" data-i="lo_eyebrow">Locație</div>
+      <h2 class="sec-title" data-i="lo_title">În mijlocul acțiunii</h2>
+      <p class="sec-intro" data-i="lo_intro">Bulevardul Mamaia, Mamaia, România — pe faleza Mării Negre, aproape de cele mai populare atracții ale stațiunii.</p>
+      <ul>
+        <li><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M7 18c0-5 2-9 5-9s5 4 5 9"/><circle cx="17" cy="6" r="3"/></svg></span><span><b data-i="lo1_b">5 minute</b> <span data-i="lo1_t">până la plaja privată</span></span></li>
+        <li><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><span><b data-i="lo2_b">Aqua Magic & Luna Park</b> <span data-i="lo2_t">— la 20 de minute de mers pe jos</span></span></li>
+        <li><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18"/><path d="M12 3v4"/><path d="M6 7l-1 5h14l-1-5"/><rect x="8" y="12" width="8" height="6" rx="1"/></svg></span><span><b data-i="lo3_b">Telegondola Mamaia</b> <span data-i="lo3_t">— la câțiva pași de hotel</span></span></li>
+        <li><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V9l9-5 9 5v9"/><path d="M3 18h18"/><path d="M8 18v-4M16 18v-4M12 18v-5"/></svg></span><span><b data-i="lo4_b">Podul Mamaia</b> <span data-i="lo4_t">— la doar 500 m</span></span></li>
+        <li><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16l-8-3V5a1.5 1.5 0 0 0-3 0v8l-8 3v2l8-2v3l-2 1.5V22l3-1 3 1v-1.5L12 19v-3l9 2z"/></svg></span><span><b data-i="lo5_b">Aeroport Mihail Kogălniceanu</b> <span data-i="lo5_t">— 28 km</span></span></li>
+      </ul>
+      <div style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn btn-dark" href="https://www.google.com/maps/place/Victoria/@44.230812,28.626938,17z" target="_blank" rel="noopener"><span data-i="lo_btn">Deschide în Google Maps</span></a>
+      </div>
+    </div>
+    <iframe class="mapcard" title="Hotel Victoria Mamaia map" loading="lazy" allowfullscreen
+      src="https://www.google.com/maps?q=44.230812,28.626938&z=16&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="review">
+  <div class="wrap inner">
+    <div class="stars">★★★★</div>
+    <div class="score">6.8</div>
+    <blockquote data-i="rv_quote">"Vedere superbă la mare și acces direct la plajă."</blockquote>
+    <div class="src" data-i="rv_src">Pe baza a 163 de recenzii · Booking.com</div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="finalcta" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" data-i="cta_eyebrow">Rezervare</div>
+    <h2 data-i="cta_title">Gata de vacanță?</h2>
+    <p data-i="cta_p">Rezervă-ți camera la Hotel Victoria Mamaia și bucură-te de soare, mare și relaxare pe litoralul românesc.</p>
+    <a class="btn btn-azure" href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener"><span data-i="cta_btn">Rezervă online</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="mark">V</span>
+          <span><b>Victoria</b><span class="sub" style="opacity:.6">Mamaia · Marea Neagră</span></span>
+        </div>
+        <p data-i="fo_about">Hotel de 3 stele pe plaja din Mamaia, cu camere climatizate, plajă privată, restaurante și facilități pentru toată familia.</p>
+      </div>
+      <div>
+        <h4 data-i="fo_contact">Contact</h4>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="fo_addr">Bulevardul Mamaia, Mamaia, România</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i="fo_checkin">Check-in: 18:00–20:00</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i="fo_checkout">Check-out: 11:00–12:00</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i="fo_links">Linkuri</h4>
+        <ul>
+          <li><a href="#about" data-i="nav_about2">Despre hotel</a></li>
+          <li><a href="#rooms" data-i="nav_rooms2">Camere</a></li>
+          <li><a href="#gallery" data-i="nav_gallery2">Galerie</a></li>
+          <li><a href="https://www.4booking.ro/?hotelId=1LRT2X&arrival=2026-06-16&departure=2026-06-17&adults=2" target="_blank" rel="noopener" data-i="fo_book">Rezervări online</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i="fo_rights">© 2026 Hotel Victoria Mamaia. Toate drepturile rezervate.</span>
+      <span data-i="fo_made">Vacanță plăcută pe litoral.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I = {
+  ro:{
+    brand_sub:"Mamaia · Marea Neagră",
+    nav_about:"Hotel",nav_features:"Facilități",nav_rooms:"Camere",nav_gallery:"Galerie",nav_location:"Locație",
+    hero_badge:"Pe plaja din Mamaia",hero_h1a:"Vacanța ta",hero_h1b:"la malul mării",
+    hero_lead:"Hotel Victoria Mamaia — camere cu vedere la mare, plajă privată și soare nesfârșit pe litoralul Mării Negre.",
+    hero_btn1:"Rezervă acum",hero_btn2:"Vezi camerele",scroll:"Derulează",
+    bk_in:"Check-in",bk_out:"Check-out",bk_adults:"Adulți",bk_child:"Copii",bk_btn:"Verifică disponibilitate",
+    st_rooms:"Camere climatizate",st_star:"Confort pe litoral",st_beach:"Până la plajă",st_rest:"Restaurante",
+    ab_eyebrow:"Bun venit",ab_title:"Inima stațiunii Mamaia",
+    ab_p1:"Așezat perpendicular pe țărm, Hotel Victoria oferă tuturor camerelor o vedere laterală spre Marea Neagră. Cu 310 camere climatizate distribuite pe 9 etaje, hotelul îmbină accesul direct la plajă cu confortul modern și ospitalitatea litoralului românesc.",
+    ab_p2:"De la balcoanele însorite la terasa panoramică și cele două restaurante, totul este gândit pentru o vacanță relaxată — fie că vii cu familia, cu prietenii sau în doi.",
+    ab_float:"etaje cu vedere la mare",
+    ft_eyebrow:"Tot ce ai nevoie",ft_title:"Facilități",ft_intro:"Servicii complete pentru o ședere fără griji, la doar câțiva pași de mare.",
+    ft1_t:"Plajă privată",ft1_p:"Acces la plajă, șezlonguri și umbrele pentru o zi perfectă la soare.",
+    ft2_t:"Două restaurante",ft2_p:"Bucătărie românească și internațională, plus specialități italiene la Locanda Azzurra.",
+    ft3_t:"Wi-Fi gratuit",ft3_p:"Internet wireless în spațiile comune ale hotelului.",
+    ft4_t:"Pentru copii",ft4_p:"Club pentru copii, loc de joacă și bufet dedicat celor mici.",
+    ft5_t:"Parcare & garaj",ft5_p:"Locuri de parcare private și garaj pentru oaspeții hotelului.",
+    ft6_t:"Terasă panoramică",ft6_p:"Terasă însorită cu priveliște panoramică spre Marea Neagră.",
+    ft7_t:"Recepție 24h",ft7_p:"Recepție non-stop, seif, depozitare bagaje și securitate 24/7.",
+    ft8_t:"Pet friendly",ft8_p:"Animalele de companie sunt binevenite la Hotel Victoria.",
+    ft9_t:"Acces facil",ft9_p:"Lift și camere adaptate pentru persoane cu dizabilități.",
+    rm_eyebrow:"Cazare",rm_title:"Camere & Apartamente",
+    rm_intro:"337 spații de cazare, de la camere economice la apartamente spațioase — multe cu balcon și vedere laterală spre mare.",
+    rm1_tag:"203 camere",rm1_t:"Cameră dublă standard",rm1_p:"Cameră climatizată cu TV, mini-bar și baie cu duș. Confort și liniște la malul mării.",
+    rm2_tag:"65 camere",rm2_t:"Cameră dublă superioară",rm2_p:"Spațiu generos cu zonă de relaxare și balcon — multe cu vedere laterală spre Marea Neagră.",
+    rm3_tag:"45 camere",rm3_t:"Cameră de familie",rm3_p:"Ideală pentru familii, cu spațiu suplimentar și aproape de facilitățile pentru copii.",
+    rm4_tag:"15 camere",rm4_t:"Cameră economică",rm4_p:"Opțiunea accesibilă pentru o vacanță la mare, cu toate dotările esențiale.",
+    rm5_tag:"9 unități",rm5_t:"Apartament",rm5_p:"Cel mai spațios tip de cazare — perfect pentru sejururi mai lungi și grupuri.",
+    rm_from:"de la",rm_popular:"Populară",rm_family:"Familie",rm_value:"Preț bun",rm_premium:"Premium",
+    rm_book:"Rezervă →",rm_book2:"Rezervă →",rm_book3:"Rezervă →",rm_book4:"Rezervă →",rm_book5:"Rezervă →",
+    rm_help_t:"Nu te decizi?",rm_help_p:"Echipa noastră te ajută să alegi camera potrivită.",rm_help_btn:"Contactează-ne",
+    gl_eyebrow:"Galerie",gl_title:"Descoperă hotelul",
+    lo_eyebrow:"Locație",lo_title:"În mijlocul acțiunii",
+    lo_intro:"Bulevardul Mamaia, Mamaia, România — pe faleza Mării Negre, aproape de cele mai populare atracții ale stațiunii.",
+    lo1_b:"5 minute",lo1_t:"până la plaja privată",
+    lo2_b:"Aqua Magic & Luna Park",lo2_t:"— la 20 de minute de mers pe jos",
+    lo3_b:"Telegondola Mamaia",lo3_t:"— la câțiva pași de hotel",
+    lo4_b:"Podul Mamaia",lo4_t:"— la doar 500 m",
+    lo5_b:"Aeroport Mihail Kogălniceanu",lo5_t:"— 28 km",lo_btn:"Deschide în Google Maps",
+    rv_quote:"\"Vedere superbă la mare și acces direct la plajă.\"",rv_src:"Pe baza a 163 de recenzii · Booking.com",
+    cta_eyebrow:"Rezervare",cta_title:"Gata de vacanță?",cta_p:"Rezervă-ți camera la Hotel Victoria Mamaia și bucură-te de soare, mare și relaxare pe litoralul românesc.",cta_btn:"Rezervă online",
+    fo_about:"Hotel de 3 stele pe plaja din Mamaia, cu camere climatizate, plajă privată, restaurante și facilități pentru toată familia.",
+    fo_contact:"Contact",fo_addr:"Bulevardul Mamaia, Mamaia, România",fo_checkin:"Check-in: 18:00–20:00",fo_checkout:"Check-out: 11:00–12:00",
+    fo_links:"Linkuri",nav_about2:"Despre hotel",nav_rooms2:"Camere",nav_gallery2:"Galerie",fo_book:"Rezervări online",
+    fo_rights:"© 2026 Hotel Victoria Mamaia. Toate drepturile rezervate.",fo_made:"Vacanță plăcută pe litoral."
+  },
+  en:{
+    brand_sub:"Mamaia · Black Sea",
+    nav_about:"Hotel",nav_features:"Facilities",nav_rooms:"Rooms",nav_gallery:"Gallery",nav_location:"Location",
+    hero_badge:"On Mamaia beach",hero_h1a:"Your holiday",hero_h1b:"by the sea",
+    hero_lead:"Hotel Victoria Mamaia — rooms with sea views, a private beach and endless sunshine on the Black Sea coast.",
+    hero_btn1:"Book now",hero_btn2:"View rooms",scroll:"Scroll",
+    bk_in:"Check-in",bk_out:"Check-out",bk_adults:"Adults",bk_child:"Children",bk_btn:"Check availability",
+    st_rooms:"Air-conditioned rooms",st_star:"Seaside comfort",st_beach:"To the beach",st_rest:"Restaurants",
+    ab_eyebrow:"Welcome",ab_title:"The heart of Mamaia",
+    ab_p1:"Set perpendicular to the shore, Hotel Victoria gives every room a side view of the Black Sea. With 310 air-conditioned rooms across 9 floors, it blends direct beach access with modern comfort and the warm hospitality of the Romanian seaside.",
+    ab_p2:"From sunny balconies to the panoramic terrace and two restaurants, everything is designed for a relaxed holiday — whether you travel with family, friends or as a couple.",
+    ab_float:"floors with sea views",
+    ft_eyebrow:"Everything you need",ft_title:"Facilities",ft_intro:"Full service for a carefree stay, just steps from the sea.",
+    ft1_t:"Private beach",ft1_p:"Beach access, sun loungers and umbrellas for a perfect day in the sun.",
+    ft2_t:"Two restaurants",ft2_p:"Romanian and international cuisine, plus Italian specialities at Locanda Azzurra.",
+    ft3_t:"Free Wi-Fi",ft3_p:"Wireless internet throughout the hotel's public areas.",
+    ft4_t:"For kids",ft4_p:"Kids club, play area and a dedicated children's buffet.",
+    ft5_t:"Parking & garage",ft5_p:"Private parking spaces and a garage for hotel guests.",
+    ft6_t:"Panoramic terrace",ft6_p:"A sunny terrace with panoramic views over the Black Sea.",
+    ft7_t:"24h reception",ft7_p:"Round-the-clock reception, safe, luggage storage and 24/7 security.",
+    ft8_t:"Pet friendly",ft8_p:"Pets are welcome at Hotel Victoria.",
+    ft9_t:"Easy access",ft9_p:"Lift and rooms adapted for guests with disabilities.",
+    rm_eyebrow:"Accommodation",rm_title:"Rooms & Apartments",
+    rm_intro:"337 accommodation spaces, from economy rooms to spacious apartments — many with a balcony and side sea view.",
+    rm1_tag:"203 rooms",rm1_t:"Standard double room",rm1_p:"Air-conditioned room with TV, mini-bar and a walk-in shower. Comfort and calm by the sea.",
+    rm2_tag:"65 rooms",rm2_t:"Superior double room",rm2_p:"Generous space with a sitting area and balcony — many with a side view of the Black Sea.",
+    rm3_tag:"45 rooms",rm3_t:"Family room",rm3_p:"Ideal for families, with extra space and close to the children's facilities.",
+    rm4_tag:"15 rooms",rm4_t:"Economy room",rm4_p:"The affordable option for a seaside holiday, with all the essentials.",
+    rm5_tag:"9 units",rm5_t:"Apartment",rm5_p:"The most spacious accommodation — perfect for longer stays and groups.",
+    rm_from:"from",rm_popular:"Popular",rm_family:"Family",rm_value:"Great value",rm_premium:"Premium",
+    rm_book:"Book →",rm_book2:"Book →",rm_book3:"Book →",rm_book4:"Book →",rm_book5:"Book →",
+    rm_help_t:"Can't decide?",rm_help_p:"Our team will help you choose the right room.",rm_help_btn:"Contact us",
+    gl_eyebrow:"Gallery",gl_title:"Discover the hotel",
+    lo_eyebrow:"Location",lo_title:"In the heart of it all",
+    lo_intro:"Bulevardul Mamaia, Mamaia, Romania — on the Black Sea promenade, near the resort's most popular attractions.",
+    lo1_b:"5 minutes",lo1_t:"to the private beach",
+    lo2_b:"Aqua Magic & Luna Park",lo2_t:"— a 20-minute walk away",
+    lo3_b:"Mamaia cable car",lo3_t:"— moments from the hotel",
+    lo4_b:"Mamaia Bridge",lo4_t:"— just 500 m away",
+    lo5_b:"Mihail Kogălniceanu Airport",lo5_t:"— 28 km",lo_btn:"Open in Google Maps",
+    rv_quote:"\"Stunning sea views and direct beach access.\"",rv_src:"Based on 163 reviews · Booking.com",
+    cta_eyebrow:"Reservation",cta_title:"Ready for a holiday?",cta_p:"Book your room at Hotel Victoria Mamaia and enjoy sun, sea and relaxation on the Romanian coast.",cta_btn:"Book online",
+    fo_about:"A 3-star hotel on Mamaia beach, with air-conditioned rooms, a private beach, restaurants and facilities for the whole family.",
+    fo_contact:"Contact",fo_addr:"Bulevardul Mamaia, Mamaia, Romania",fo_checkin:"Check-in: 18:00–20:00",fo_checkout:"Check-out: 11:00–12:00",
+    fo_links:"Links",nav_about2:"About the hotel",nav_rooms2:"Rooms",nav_gallery2:"Gallery",fo_book:"Online booking",
+    fo_rights:"© 2026 Hotel Victoria Mamaia. All rights reserved.",fo_made:"Enjoy your seaside holiday."
+  },
+  de:{
+    brand_sub:"Mamaia · Schwarzes Meer",
+    nav_about:"Hotel",nav_features:"Ausstattung",nav_rooms:"Zimmer",nav_gallery:"Galerie",nav_location:"Lage",
+    hero_badge:"Am Strand von Mamaia",hero_h1a:"Dein Urlaub",hero_h1b:"am Meer",
+    hero_lead:"Hotel Victoria Mamaia — Zimmer mit Meerblick, Privatstrand und endlosem Sonnenschein an der Schwarzmeerküste.",
+    hero_btn1:"Jetzt buchen",hero_btn2:"Zimmer ansehen",scroll:"Scrollen",
+    bk_in:"Anreise",bk_out:"Abreise",bk_adults:"Erwachsene",bk_child:"Kinder",bk_btn:"Verfügbarkeit prüfen",
+    st_rooms:"Klimatisierte Zimmer",st_star:"Komfort am Meer",st_beach:"Zum Strand",st_rest:"Restaurants",
+    ab_eyebrow:"Willkommen",ab_title:"Das Herz von Mamaia",
+    ab_p1:"Senkrecht zum Ufer gelegen, bietet das Hotel Victoria allen Zimmern einen seitlichen Blick auf das Schwarze Meer. Mit 310 klimatisierten Zimmern auf 9 Etagen verbindet es direkten Strandzugang mit modernem Komfort und der herzlichen Gastfreundschaft der rumänischen Küste.",
+    ab_p2:"Von sonnigen Balkonen über die Panoramaterrasse bis zu den zwei Restaurants — alles ist auf einen entspannten Urlaub ausgelegt, ob mit Familie, Freunden oder zu zweit.",
+    ab_float:"Etagen mit Meerblick",
+    ft_eyebrow:"Alles, was du brauchst",ft_title:"Ausstattung",ft_intro:"Voller Service für einen sorgenfreien Aufenthalt, nur wenige Schritte vom Meer entfernt.",
+    ft1_t:"Privatstrand",ft1_p:"Strandzugang, Liegen und Sonnenschirme für einen perfekten Tag in der Sonne.",
+    ft2_t:"Zwei Restaurants",ft2_p:"Rumänische und internationale Küche sowie italienische Spezialitäten im Locanda Azzurra.",
+    ft3_t:"Kostenloses WLAN",ft3_p:"Drahtloses Internet in den öffentlichen Bereichen des Hotels.",
+    ft4_t:"Für Kinder",ft4_p:"Kinderclub, Spielbereich und ein eigenes Kinderbuffet.",
+    ft5_t:"Parkplatz & Garage",ft5_p:"Private Parkplätze und eine Garage für Hotelgäste.",
+    ft6_t:"Panoramaterrasse",ft6_p:"Eine sonnige Terrasse mit Panoramablick auf das Schwarze Meer.",
+    ft7_t:"24h-Rezeption",ft7_p:"Rund-um-die-Uhr-Rezeption, Safe, Gepäckaufbewahrung und 24/7-Sicherheit.",
+    ft8_t:"Haustierfreundlich",ft8_p:"Haustiere sind im Hotel Victoria willkommen.",
+    ft9_t:"Barrierefrei",ft9_p:"Aufzug und Zimmer für Gäste mit eingeschränkter Mobilität.",
+    rm_eyebrow:"Unterkunft",rm_title:"Zimmer & Apartments",
+    rm_intro:"337 Unterkünfte, von Economy-Zimmern bis zu geräumigen Apartments — viele mit Balkon und seitlichem Meerblick.",
+    rm1_tag:"203 Zimmer",rm1_t:"Standard-Doppelzimmer",rm1_p:"Klimatisiertes Zimmer mit TV, Minibar und ebenerdiger Dusche. Komfort und Ruhe am Meer.",
+    rm2_tag:"65 Zimmer",rm2_t:"Superior-Doppelzimmer",rm2_p:"Großzügiger Raum mit Sitzecke und Balkon — viele mit seitlichem Blick auf das Schwarze Meer.",
+    rm3_tag:"45 Zimmer",rm3_t:"Familienzimmer",rm3_p:"Ideal für Familien, mit zusätzlichem Platz und nahe den Kindereinrichtungen.",
+    rm4_tag:"15 Zimmer",rm4_t:"Economy-Zimmer",rm4_p:"Die günstige Option für einen Strandurlaub, mit allem Wesentlichen.",
+    rm5_tag:"9 Einheiten",rm5_t:"Apartment",rm5_p:"Die geräumigste Unterkunft — perfekt für längere Aufenthalte und Gruppen.",
+    rm_from:"ab",rm_popular:"Beliebt",rm_family:"Familie",rm_value:"Gutes Angebot",rm_premium:"Premium",
+    rm_book:"Buchen →",rm_book2:"Buchen →",rm_book3:"Buchen →",rm_book4:"Buchen →",rm_book5:"Buchen →",
+    rm_help_t:"Unentschlossen?",rm_help_p:"Unser Team hilft dir, das richtige Zimmer zu finden.",rm_help_btn:"Kontakt",
+    gl_eyebrow:"Galerie",gl_title:"Entdecke das Hotel",
+    lo_eyebrow:"Lage",lo_title:"Mittendrin",
+    lo_intro:"Bulevardul Mamaia, Mamaia, Rumänien — an der Promenade des Schwarzen Meeres, nahe den beliebtesten Attraktionen des Ortes.",
+    lo1_b:"5 Minuten",lo1_t:"bis zum Privatstrand",
+    lo2_b:"Aqua Magic & Luna Park",lo2_t:"— 20 Gehminuten entfernt",
+    lo3_b:"Seilbahn Mamaia",lo3_t:"— wenige Schritte vom Hotel",
+    lo4_b:"Mamaia-Brücke",lo4_t:"— nur 500 m entfernt",
+    lo5_b:"Flughafen Mihail Kogălniceanu",lo5_t:"— 28 km",lo_btn:"In Google Maps öffnen",
+    rv_quote:"\"Traumhafter Meerblick und direkter Strandzugang.\"",rv_src:"Basierend auf 163 Bewertungen · Booking.com",
+    cta_eyebrow:"Reservierung",cta_title:"Bereit für den Urlaub?",cta_p:"Buche dein Zimmer im Hotel Victoria Mamaia und genieße Sonne, Meer und Erholung an der rumänischen Küste.",cta_btn:"Online buchen",
+    fo_about:"Ein 3-Sterne-Hotel am Strand von Mamaia, mit klimatisierten Zimmern, Privatstrand, Restaurants und Einrichtungen für die ganze Familie.",
+    fo_contact:"Kontakt",fo_addr:"Bulevardul Mamaia, Mamaia, Rumänien",fo_checkin:"Check-in: 18:00–20:00",fo_checkout:"Check-out: 11:00–12:00",
+    fo_links:"Links",nav_about2:"Über das Hotel",nav_rooms2:"Zimmer",nav_gallery2:"Galerie",fo_book:"Online-Buchung",
+    fo_rights:"© 2026 Hotel Victoria Mamaia. Alle Rechte vorbehalten.",fo_made:"Schönen Urlaub am Meer."
+  }
+};
+
+const docTitles = {
+  ro:"Hotel Victoria Mamaia — Plaja, Soare, Marea Neagră",
+  en:"Hotel Victoria Mamaia — Beach, Sun & the Black Sea",
+  de:"Hotel Victoria Mamaia — Strand, Sonne & Schwarzes Meer"
+};
+
+function setLang(lang){
+  const dict = I[lang]; if(!dict) return;
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const k = el.getAttribute('data-i');
+    if(dict[k]!==undefined) el.textContent = dict[k];
+  });
+  document.documentElement.lang = lang;
+  document.title = docTitles[lang];
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  try{ localStorage.setItem('hv_lang', lang); }catch(e){}
+}
+
+document.querySelectorAll('#langs button').forEach(b=>{
+  b.addEventListener('click',()=>setLang(b.dataset.lang));
+});
+
+// init language (saved or browser)
+let start = 'ro';
+try{
+  const saved = localStorage.getItem('hv_lang');
+  if(saved && I[saved]) start = saved;
+  else { const n=(navigator.language||'ro').slice(0,2); if(I[n]) start=n; }
+}catch(e){}
+setLang(start);
+
+// sticky nav
+const nav = document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scrolled', window.scrollY>40);
+window.addEventListener('scroll',onScroll); onScroll();
+
+// default booking dates: today+1 / today+2
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const t1=new Date(Date.now()+864e5), t2=new Date(Date.now()+1728e5);
+document.getElementById('bk_arrival').value=fmt(t1);
+document.getElementById('bk_departure').value=fmt(t2);
+
+// booking form -> 4booking with chosen params
+document.getElementById('bookform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const a=document.getElementById('bk_arrival').value;
+  const d=document.getElementById('bk_departure').value;
+  const ad=document.getElementById('bk_adults').value;
+  const ch=document.getElementById('bk_children').value;
+  let url=`https://www.4booking.ro/?hotelId=1LRT2X&arrival=${a}&departure=${d}&adults=${ad}`;
+  if(ch && ch!=='0') url+=`&children=${ch}`;
+  window.open(url,'_blank','noopener');
+});
+
+// subtle scroll reveal for sections
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.style.opacity='1'; en.target.style.transform='none'; io.unobserve(en.target);} });
+},{threshold:.12});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('section:not(.hero) .wrap > *').forEach((el,i)=>{
+    el.style.opacity='0'; el.style.transform='translateY(24px)';
+    el.style.transition='opacity .7s var(--ease) '+(i%3*0.06)+'s, transform .7s var(--ease) '+(i%3*0.06)+'s';
+    io.observe(el);
+  });
+}
+</script>
+</body>
+</html>
