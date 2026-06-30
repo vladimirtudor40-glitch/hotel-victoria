@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Background Recreation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Phone frame holding the recreated post background */
+  .post {
+    position: relative;
+    width: 1080px;
+    max-width: 100vw;
+    aspect-ratio: 1080 / 2378;
+    background: #000;
+    overflow: hidden;
+  }
+
+  /*
+    The background of the post is a tall cream/off-white panel
+    sandwiched between black letterbox bars (top status/search area
+    and bottom caption/comment area).
+  */
+
+  /* Top black bar — roughly the top 17% of the frame */
+  .bar-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 17.3%;
+    background: #000;
+    z-index: 2;
+  }
+
+  /* Bottom black bar — roughly the lower 41% of the frame */
+  .bar-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 41%;
+    background: #000;
+    z-index: 2;
+  }
+
+  /* The cream background panel itself */
+  .cream {
+    position: absolute;
+    top: 17.3%; left: 0; right: 0;
+    height: 41.7%;
+    /* Warm vertical gradient: lightest at top, gently warmer toward the
+       lower portion where the reply card sits. */
+    background:
+      linear-gradient(
+        180deg,
+        #fbf7f0 0%,
+        #faf5ed 35%,
+        #f7f1e7 62%,
+        #f3ece0 82%,
+        #efe6d8 100%
+      );
+  }
+
+  /* Soft warm bloom — subtle radial glows that give the flat cream
+     a little depth/texture like the original. */
+  .cream::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(90% 70% at 30% 120%, rgba(238,224,206,0.45) 0%, rgba(238,224,206,0) 60%),
+      radial-gradient(70% 50% at 80% 90%, rgba(244,232,221,0.4) 0%, rgba(244,232,221,0) 60%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="post" role="img" aria-label="Recreated post background — warm cream gradient between black bars">
+    <div class="bar-top"></div>
+    <div class="cream"></div>
+    <div class="bar-bottom"></div>
+  </div>
+</body>
+</html>
